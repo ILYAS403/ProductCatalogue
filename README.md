@@ -1,247 +1,391 @@
-
 # Product Catalog
 
-##  Description
+## Description
 
-Product Catalog est une application Web permettant de consulter, rechercher et ajouter des produits.
+**Product Catalog** est une application Web Full Stack permettant de gérer un catalogue de produits à travers une interface utilisateur intuitive.
 
-L'application est composée d'un frontend Angular et d'une API REST développée avec Spring Boot. Les données sont stockées dans PostgreSQL.
+Elle permet de consulter et rechercher des produits, ainsi que d'en ajouter après authentification.
 
-### Fonctionnalités
+L'application repose sur une architecture client-serveur composée de trois éléments principaux :
 
-- Affichage de la liste des produits
-- Recherche par nom ou identifiant
-- Ajout d'un produit
-- Authentification avec JWT pour protéger l'ajout de produits
+- **Frontend :** application Angular.
+- **Backend :** API REST développée avec Java et Spring Boot.
+- **Base de données :** PostgreSQL pour le stockage persistant des données.
 
+Le projet intègre également Docker, GitHub Actions et Microsoft Azure afin d'automatiser les processus de construction, de validation et de déploiement.
 
-##  Technologies
+### Fonctionnalités principales
 
-- Frontend: Angular, TypeScript, HTML, CSS
-- Backend: Java, Spring Boot, Spring Security, JWT
-- Database: PostgreSQL
-- Outils: Maven, Git, Postman
-- Conteneurisation: Docker et Docker Compose
-- CI/CD: GitHub Actions
-- Registres d'images: GitHub Container Registry (GHCR) et Azure Container Registry (ACR)
-- Hébergement cloud: Microsoft Azure App Service
+- Affichage de la liste des produits.
+- Recherche de produits par nom ou identifiant.
+- Ajout de nouveaux produits.
+- Authentification sécurisée avec JWT.
+- Protection des endpoints nécessitant une authentification.
+- Communication entre le frontend Angular et l'API REST Spring Boot.
+
+---
+
+## Technologies utilisées
+
+| Domaine | Technologies |
+|---|---|
+| Frontend | Angular, TypeScript, HTML, CSS |
+| Backend | Java 21, Spring Boot |
+| Sécurité | Spring Security, JWT |
+| Base de données | PostgreSQL |
+| Conteneurisation | Docker, Docker Compose |
+| CI/CD | GitHub Actions |
+| Registres Docker | GitHub Container Registry (GHCR), Azure Container Registry (ACR) |
+| Cloud | Microsoft Azure App Service, Azure Database for PostgreSQL |
+| Outils | Maven, Git, Postman, GitHub |
+
+---
+
+## Architecture et choix techniques
+
+Le projet adopte une architecture client-serveur permettant de séparer les responsabilités entre l'interface utilisateur, la logique métier et la persistance des données.
+
+### Architecture Backend
+
+Le backend Spring Boot suit une architecture en couches :
+
+```text
+Controller
+    ↓
+Service
+    ↓
+Repository
+    ↓
+PostgreSQL
+```
+
+- **Controller :** expose les endpoints REST et gère les requêtes HTTP.
+- **Service :** contient la logique métier de l'application.
+- **Repository :** assure l'accès aux données avec Spring Data JPA.
+- **PostgreSQL :** assure le stockage des données.
+
+### Architecture Frontend
+
+Le frontend Angular est organisé autour de plusieurs éléments :
+
+- Components : composants de l'interface utilisateur.
+- Pages : vues principales de l'application.
+- Services : communication avec l'API REST.
+- Models : définition des structures de données.
+- HTTP Interceptor : ajout automatique du token JWT aux requêtes HTTP nécessitant une authentification.
+
+### Choix techniques
+
+- **Spring Boot :** développement d'une API REST avec une architecture en couches.
+- **Angular :** création d'une Single Page Application (SPA) avec des composants réutilisables.
+- **PostgreSQL :** stockage relationnel et persistant des produits.
+- **Spring Security et JWT :** sécurisation des endpoints et gestion de l'authentification.
+- **Docker :** conteneurisation du frontend, du backend et de la base de données pour faciliter l'exécution de l'application.
+- **GitHub Actions :** automatisation des tests, de la construction et du déploiement.
+- **Microsoft Azure :** hébergement des applications et des services de données.
+
+Cette organisation favorise la séparation des responsabilités, la réutilisabilité du code et la maintenabilité de l'application.
+
+---
+
+## Structure du projet
+
+![Structure du projet](images/image2.png)
+
+---
+
+## Prérequis
+
+Avant de lancer le projet, assurez-vous de disposer des outils suivants :
+
+- Java 21 ou supérieur.
+- Node.js 22.22.x.
+- npm.
+- Angular CLI 22 ou supérieur.
+- PostgreSQL.
+- Git.
+
+Pour utiliser la version conteneurisée, Docker et Docker Compose sont également nécessaires.
+
+---
+
+## Installation et configuration
+
+### A. Cloner le projet
+
+```bash
+git clone https://github.com/ILYAS403/product-catalog.git
+cd product-catalog
+```
+
+### B. Configuration de la base de données
+
+L'application utilise une base de données PostgreSQL nommée `product_catalog`.
+
+**1. Créer la base de données :**
+
+```sql
+CREATE DATABASE product_catalog;
+```
+
+**2. Importer le script SQL :**
+
+```text
+database/product_catalog.sql
+```
+
+**3. Configurer la connexion :**
+
+Ouvrir le fichier :
+
+```text
+Backend/src/main/resources/application.properties
+```
+
+Configuration par défaut :
+
+```properties
+spring.datasource.url=jdbc:postgresql://localhost:5432/product_catalog
+spring.datasource.username=postgres
+spring.datasource.password=postgres
+```
+
+Si vos identifiants PostgreSQL sont différents, modifiez les propriétés `username` et `password` en conséquence.
+
+**Important :** pour un environnement de production, utilisez des variables d'environnement ou des secrets sécurisés plutôt que de conserver des identifiants directement dans le fichier de configuration.
+
+### C. Lancer le Backend
+
+Depuis le dossier `Backend` :
+
+Sous Windows :
+
+```bash
+.\mvnw.cmd spring-boot:run
+```
+
+Sous Linux ou macOS :
+
+```bash
+./mvnw spring-boot:run
+```
+
+L'API REST est disponible à l'adresse :
+
+```text
+http://localhost:8080
+```
+
+### D. Lancer le Frontend
+
+Depuis le dossier `Frontend` :
+
+Installer les dépendances :
+
+```bash
+npm install
+```
+
+Démarrer le serveur Angular :
+
+```bash
+ng serve
+```
+
+L'application est accessible à l'adresse :
+
+```text
+http://localhost:4200
+```
+
+---
+
+## Authentification et sécurité
+
+L'application utilise **Spring Security et JSON Web Token (JWT)** pour sécuriser les opérations nécessitant une authentification.
+
+L'ajout d'un produit est protégé et nécessite un utilisateur authentifié.
+
+### Compte de démonstration
+
+| Champ | Valeur |
+|---|---|
+| Username | `admin` |
+| Password | `admin123` |
+
+Ce compte est destiné uniquement aux tests de démonstration en environnement local.
+
+### Fonctionnement de l'authentification
+
+1. L'utilisateur transmet ses identifiants au backend.
+2. Le backend vérifie les informations d'authentification.
+3. Un token JWT est généré après authentification réussie.
+4. Le frontend conserve le token pour les requêtes suivantes.
+5. Un HTTP Interceptor ajoute automatiquement le token aux requêtes protégées.
+6. Spring Security vérifie le token avant d'autoriser l'accès aux endpoints concernés.
+
+**Dépannage :** si un ancien token JWT présent dans le `localStorage` provoque une erreur d'authentification, supprimez-le depuis les outils de développement du navigateur, puis reconnectez-vous.
+
+---
+
+## API REST
+
+L'application expose une API REST développée avec Spring Boot.
+
+![Documentation et endpoints de l'API](images/image-1.png)
+
+Les principales opérations disponibles concernent :
+
+- La récupération de la liste des produits.
+- La recherche d'un produit par nom ou identifiant.
+- L'ajout d'un nouveau produit avec authentification.
+
+---
+
+## Aperçu de l'application
+
+![Aperçu de l'application Product Catalog](images/image.png)
+
+---
+
+## Docker et conteneurisation
+
+Le projet utilise Docker pour conteneuriser les différents services de l'application.
+
+Chaque partie dispose de son propre Dockerfile :
+
+- Frontend Angular.
+- Backend Spring Boot.
+
+Docker Compose permet de faciliter le lancement local des différents services, notamment le frontend, le backend et PostgreSQL.
+
+Cette approche garantit un environnement d'exécution plus homogène et simplifie le déploiement de l'application.
+
+---
 
 ## CI/CD et déploiement Azure
 
-Le projet utilise GitHub Actions pour automatiser la validation du code, la construction des images Docker, leur publication et le déploiement sur Azure.
+Le projet intègre une chaîne CI/CD avec **GitHub Actions** afin d'automatiser les différentes étapes du cycle de vie de l'application.
 
-### Chaîne d'automatisation
+### Pipeline CI/CD
 
 ```text
 Push ou Pull Request
-        ↓
-Tests backend et build frontend
-        ↓
+        |
+        v
+Tests Backend et Build Frontend
+        |
+        v
 Construction des images Docker
-        ↓
-Publication dans GHCR et/ou ACR
-        ↓
-Déploiement sur Azure App Service
+        |
+        v
+Publication dans les registres
+        |
+        v
+Déploiement sur Azure
 ```
 
 ### Workflows GitHub Actions
 
-Les workflows sont disponibles dans le dossier `.github/workflows/` :
+Les workflows sont disponibles dans le dossier `.github/workflows/`.
 
-| Workflow | Rôle |
-| --- | --- |
+| Workflow | Description |
+|---|---|
 | `ci.yml` | Exécute les tests du backend, le build du frontend et vérifie la structure du projet. |
-| `docker-publish.yml` | Construit et publie les images Docker backend et frontend dans GHCR. Il génère aussi des tags selon le contexte : Pull Request, branche `main` ou release Git. |
-| `deploy.yml` | Construit les images, les publie dans ACR puis déploie la version de production sur Azure lorsque du code est envoyé sur `main`. |
+| `docker-publish.yml` | Construit et publie les images Docker dans GitHub Container Registry (GHCR), avec une gestion automatique des tags. |
+| `deploy.yml` | Construit les images, les publie dans Azure Container Registry (ACR) et déploie la version de production sur Azure App Service. |
 | `deploy-staging.yml` | Déploie une version de préproduction lorsqu'une Pull Request reçoit le label `stage`. |
-| `spinup-destroy.yml` | Crée l'environnement Azure de staging avec le label `spin up environment` et le supprime avec le label `destroy environment`. |
-| `github-script-automation.yml` | Automatise le traitement des Issues avec GitHub Script et les labels `bug`, `needs-triage` et `needs-review`. |
+| `spinup-destroy.yml` | Automatise la création et la suppression de l'environnement Azure de staging selon les labels associés aux Pull Requests. |
+| `github-script-automation.yml` | Automatise le traitement des Issues GitHub avec des labels tels que `bug`, `needs-triage` et `needs-review`. |
 
-### Staging et production
+### Environnements de déploiement
 
-- **Staging** est un environnement de préproduction utilisé pour tester l'application avant sa publication.
-- **Production** est l'environnement accessible aux utilisateurs. Il est déployé automatiquement depuis la branche `main`.
-- Les environnements temporaires de staging peuvent être supprimés afin d'éviter de conserver des ressources Azure inutilisées.
+Le projet distingue deux environnements :
 
-### Images Docker et registres
+- **Staging :** environnement temporaire de préproduction permettant de tester les modifications avant leur mise en production.
+- **Production :** environnement destiné aux utilisateurs, déployé automatiquement à partir de la branche `main`.
 
-Le backend Spring Boot et le frontend Angular possèdent chacun leur propre `Dockerfile`. Docker Compose permet de lancer localement le frontend, le backend et PostgreSQL ensemble.
+Les environnements temporaires de staging peuvent être créés et supprimés automatiquement afin de limiter l'utilisation des ressources Azure.
 
-Les images sont publiées dans deux registres selon le besoin :
+### Registres d'images Docker
 
-- **GHCR** (`ghcr.io/ilyas403/productcatalogue`) : publication des images dans GitHub Packages, notamment pour les Pull Requests, les branches et les releases.
-- **ACR** (`acrproductcatalogilyas.azurecr.io`) : registre Azure utilisé par Azure App Service pour récupérer les images déployées.
+Deux registres sont utilisés :
 
-Les tags permettent d'identifier la version d'une image, par exemple `pr-11`, `main`, `v1.0.0` ou `latest`.
+**GitHub Container Registry (GHCR)**
 
-### Ressources Azure
+```text
+ghcr.io/ilyas403/productcatalogue
+```
 
-Le déploiement utilise notamment :
+Utilisé pour publier et versionner les images Docker du backend et du frontend.
 
-- un groupe de ressources Azure ;
-- Azure App Service pour héberger le backend et le frontend ;
-- Azure Container Registry pour stocker les images utilisées par Azure ;
-- Azure Database for PostgreSQL pour les données de l'application ;
-- l'authentification OIDC de GitHub Actions pour se connecter à Azure sans stocker de mot de passe dans le workflow.
+**Azure Container Registry (ACR)**
 
-Les identifiants et mots de passe nécessaires sont conservés dans les **GitHub Secrets**. Ils ne doivent jamais être écrits directement dans le code ou dans les fichiers YAML.
+```text
+acrproductcatalogilyas.azurecr.io
+```
+
+Utilisé pour stocker les images Docker récupérées par Azure App Service lors des déploiements.
+
+Les images peuvent être identifiées grâce à différents tags, par exemple :
+
+```text
+pr-11
+main
+v1.0.0
+latest
+```
+
+### Infrastructure Azure
+
+L'infrastructure de déploiement repose sur les services suivants :
+
+- **Azure App Service :** hébergement du frontend et du backend.
+- **Azure Container Registry :** stockage des images Docker.
+- **Azure Database for PostgreSQL :** hébergement de la base de données.
+- **Azure Resource Group :** organisation des ressources Azure.
+
+L'authentification entre GitHub Actions et Azure utilise **OpenID Connect (OIDC)**, permettant d'éviter le stockage de mots de passe ou de clés d'accès permanentes dans les workflows.
+
+Les informations sensibles nécessaires aux déploiements sont stockées dans les GitHub Secrets.
 
 ### Accès à la version déployée
 
-Environnement de production :
+Les applications ont été déployées sur Azure App Service :
 
-- Frontend : https://app-productcatalog-frontend-aqdnfce9a4ezfcd8.westus3-01.azurewebsites.net
-- Backend : https://app-productcatalog-backend-ckh0dsdyaba3deb5.westus3-01.azurewebsites.net
+- **Frontend :** [Accéder à l'application Angular](https://app-productcatalog-frontend-aqdnfce9a4ezfcd8.westus3-01.azurewebsites.net)
+- **Backend :** [Accéder à l'API Spring Boot](https://app-productcatalog-backend-ckh0dsdyaba3deb5.westus3-01.azurewebsites.net)
 
-Pour déployer une nouvelle version en production, il suffit de pousser les modifications sur `main`. Le workflow `deploy.yml` lance alors les vérifications, construit les images et met à jour les applications Azure.
+> **Note :** Les liens de démonstration sont actuellement indisponibles, car l'abonnement Azure utilisé pour héberger l'application a expiré. Le déploiement a néanmoins été réalisé et configuré avec succès. Les workflows et la configuration CI/CD restent consultables directement dans le dépôt GitHub.
 
-##  Choix techniques
+Pour déployer une nouvelle version en production, une modification envoyée sur la branche `main` déclenche le workflow `deploy.yml`, qui automatise la construction des images Docker, leur publication dans ACR et le déploiement sur Azure App Service.
 
-- Spring Boot : utilisé pour développer l'API REST du backend avec une architecture en couches.
-- Angular : utilisé pour développer le frontend sous forme de SPA avec des composants réutilisables.
-- PostgreSQL : choisi pour assurer le stockage persistant des produits dans une base de données relationnelle.
-- Spring Security + JWT : utilisés pour protéger l'ajout de produits et gérer l'authentification.
+---
 
-Le backend utilise une architecture en couches :
+## Améliorations possibles
 
-Controller → Service → Repository → PostgreSQL
+Plusieurs évolutions peuvent être envisagées pour enrichir le projet :
 
+- Ajouter la modification et la suppression des produits.
+- Mettre en place une gestion complète des utilisateurs en base de données.
+- Ajouter des tests unitaires et d'intégration pour le frontend et le backend.
+- Améliorer la couverture de tests et intégrer des rapports avec JaCoCo.
+- Ajouter une pagination et des filtres avancés.
+- Améliorer la gestion des rôles et des permissions.
+- Renforcer la supervision et le monitoring de l'application.
 
-Le frontend est organisé avec des composants, pages, services, modèles et un interceptor HTTP pour gérer le JWT.
+---
 
-Cette organisation permet de séparer les responsabilités et de faciliter la maintenance du projet.
+## Auteur
 
-## Structure du projet
+**Ilyas Dahir Houssien**
 
-![alt text](images/image2.png)
+Développeur Full-Stack Java / Angular
 
-##  Prérequis
+GitHub : [ILYAS403](https://github.com/ILYAS403)
 
-* Java 21+
-* Node.js 22.22.x
-* npm
-* Angular CLI 22+
-* PostgreSQL
+---
 
-
-
-##  Installation
-
-### A. Cloner le projet
-
-Cloner le repository :
-
-
-git clone https://github.com/ILYAS403/product-catalog.git
-cd product-catalog
-
-### B. Configuration de la base de données
-
-L'application utilise une base PostgreSQL nommée `product_catalog`.
-
-1. Créer la base de données :
-
-product_catalog
-
-
-2. Importer le fichier :
-
-
-database/product_catalog.sql
-
-
-3. La connexion est configurée dans :
-
-
-Backend/src/main/resources/application.properties
-
-
-Configuration par défaut :
-
-
-spring.datasource.url=jdbc:postgresql://localhost:5432/product_catalog
-spring.datasource.username=postgres
-spring.datasource.password=postgres
-
-
- Si vos identifiants PostgreSQL sont différents, modifiez simplement `username` et `password` dans `application.properties`.
-
-
-
-### C. Backend
-
-Depuis le dossier `Backend` :
-
-
-
-.\mvnw.cmd spring-boot:run
-
-
-L'API est disponible sur :
-
-
-http://localhost:8080
-
-
-
-
-### D. Frontend
-
-Depuis le dossier `Frontend` :
-
-
-npm install
-ng serve
-
-
-L'application est disponible sur :
-
-
-http://localhost:4200
-
-
-
-##  Authentification
-
-L'ajout d'un produit nécessite une authentification.
-
-Compte valide pour tester :
-
-Username: admin
-Password: admin123
-
-
-L'authentification utilise un token JWT transmis automatiquement par le frontend lors des requêtes protégées.
-
-Si un ancien token JWT est déjà présent dans le navigateur et provoque une erreur d'authentification, il peut être supprimé depuis localStrorage.
-
-
-##  API principale
-
-![alt text](images/image-1.png)
-
-
-##  Aperçu de l'application
-
-![alt text](images/image.png)
-
-##  Améliorations possibles
-
-* Ajouter la modification et la suppression des produits
-* Ajouter une gestion des utilisateurs en base de données
-* Ajouter des tests unitaires et d'intégration
-* Ajouter une pagination
-* Améliorer la gestion des rôles et permissions
-
-
-
-
-##  Auteur
-
-Ilyas Dahir Houssien
-
-Développeur Full-Stack
-
-##  Licence
+## Licence
 
 Ce projet est distribué sous licence MIT.
