@@ -1,10 +1,10 @@
-# Product Catalog
+# ProdStock
 
 ## Description
 
-**Product Catalog** est une application Web Full Stack permettant de gérer un catalogue de produits à travers une interface utilisateur intuitive.
+**ProdStock** est une application Web Full Stack permettant de gérer un catalogue de produits et leur stock à travers une interface utilisateur intuitive.
 
-Elle permet de consulter et rechercher des produits, ainsi que d'en ajouter après authentification.
+Elle permet de consulter, rechercher, ajouter, modifier et supprimer des produits après authentification. Le stock et son statut sont affichés automatiquement selon la quantité disponible.
 
 L'application repose sur une architecture client-serveur composée de trois éléments principaux :
 
@@ -16,11 +16,13 @@ Le projet intègre également Docker, GitHub Actions et Microsoft Azure afin d'a
 
 ### Fonctionnalités principales
 
-- Affichage de la liste des produits.
-- Recherche de produits par nom ou identifiant.
-- Ajout de nouveaux produits.
+- Consultation, ajout, modification et suppression des produits.
+- Recherche par nom ou identifiant, filtre par catégorie et pagination de la liste.
+- Gestion des catégories, des prix, des descriptions et des quantités en stock.
+- Calcul automatique du statut du stock : « En Stock », « Stock faible » ou « Épuisé ».
+- Tableau de bord avec le nombre de produits et de catégories, les alertes de stock et un graphique des entrées et sorties.
 - Authentification sécurisée avec JWT.
-- Protection des endpoints nécessitant une authentification.
+- Protection des pages et des opérations de gestion nécessitant une authentification.
 - Communication entre le frontend Angular et l'API REST Spring Boot.
 
 ---
@@ -90,7 +92,7 @@ Cette organisation favorise la séparation des responsabilités, la réutilisabi
 
 ## Structure du projet
 
-![Structure du projet](images/image2.png)
+![Structure du projet](images/image.png)
 
 ---
 
@@ -202,16 +204,16 @@ http://localhost:4200
 
 ## Authentification et sécurité
 
-L'application utilise **Spring Security et JSON Web Token (JWT)** pour sécuriser les opérations nécessitant une authentification.
+L'application utilise **Spring Security et JSON Web Token (JWT)** pour sécuriser les pages et les opérations de gestion des produits. Après connexion, l'utilisateur peut consulter le tableau de bord et gérer le catalogue.
 
-L'ajout d'un produit est protégé et nécessite un utilisateur authentifié.
+L'ajout, la modification et la suppression d'un produit nécessitent un utilisateur authentifié.
 
 ### Compte de démonstration
 
 | Champ | Valeur |
 |---|---|
-| Username | `admin` |
-| Password | `admin123` |
+| Nom d'utilisateur | `admin` |
+| Mot de passe | `admin123` |
 
 Ce compte est destiné uniquement aux tests de démonstration en environnement local.
 
@@ -237,14 +239,16 @@ L'application expose une API REST développée avec Spring Boot.
 Les principales opérations disponibles concernent :
 
 - La récupération de la liste des produits.
+- La consultation des détails d'un produit.
 - La recherche d'un produit par nom ou identifiant.
-- L'ajout d'un nouveau produit avec authentification.
+- L'ajout, la modification et la suppression d'un produit avec authentification.
+- La récupération des indicateurs du tableau de bord et des données du graphique de stock.
 
 ---
 
 ## Aperçu de l'application
 
-![Aperçu de l'application Product Catalog](images/image.png)
+![Aperçu de l'application Product Catalog](images/image2.png)
 
 ---
 
@@ -366,12 +370,9 @@ Pour déployer une nouvelle version en production, une modification envoyée sur
 
 Plusieurs évolutions peuvent être envisagées pour enrichir le projet :
 
-- Ajouter la modification et la suppression des produits.
-- Mettre en place une gestion complète des utilisateurs en base de données.
+- Améliorer la gestion des rôles et des permissions.
 - Ajouter des tests unitaires et d'intégration pour le frontend et le backend.
 - Améliorer la couverture de tests et intégrer des rapports avec JaCoCo.
-- Ajouter une pagination et des filtres avancés.
-- Améliorer la gestion des rôles et des permissions.
 - Renforcer la supervision et le monitoring de l'application.
 
 ---
