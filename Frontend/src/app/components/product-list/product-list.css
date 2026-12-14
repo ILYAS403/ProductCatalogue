@@ -1,15 +1,45 @@
 .product-list {
+  scroll-margin-top: 24px;
   padding: 30px;
   background: white;
 }
 
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
 .header h1 {
   font-size: 26px;
-  margin-bottom: 20px;
+  margin: 0;
+}
+
+.product-summary {
+  margin: 6px 0 0;
+  color: #64748b;
+}
+
+.product-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.product-thumbnail {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 6px;
+  object-fit: cover;
 }
 
 .search-bar {
   display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 25px;
 }
@@ -20,6 +50,30 @@
   border: 1px solid #d5dce5;
   border-radius: 8px;
   font-size: 15px;
+}
+
+.category-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 240px;
+  color: #475569;
+  font-size: 14px;
+}
+
+.category-filter select {
+  padding: 13px 16px;
+  border: 1px solid #d5dce5;
+  border-radius: 8px;
+  background: white;
+  color: #111827;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.category-filter select:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
 }
 
 .search-bar button {
@@ -36,8 +90,14 @@
   background: #1565c0;
 }
 
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+}
+
 table {
   width: 100%;
+  min-width: 680px;
   border-collapse: collapse;
 }
 
@@ -54,4 +114,135 @@ td {
 
 th {
   font-weight: 600;
+}
+
+.empty-products {
+  padding: 28px 12px;
+  color: #64748b;
+  text-align: center;
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-available {
+  background: #d8f3e5;
+  color: #16824a;
+}
+
+.status-low {
+  background: #fae7dc;
+  color: #a63b0b;
+}
+
+.status-empty {
+  background: #ffdddd;
+  color: #e53935;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.page-summary {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.page-button {
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0 11px;
+  border: 1px solid #d5dce5;
+  border-radius: 8px;
+  background: #fff;
+  color: #334155;
+  font: inherit;
+  cursor: pointer;
+}
+
+.page-button:hover:not(:disabled) {
+  border-color: #2563eb;
+  color: #1d4ed8;
+}
+
+.page-button.current-page {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+
+.page-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.clickable-row {
+  cursor: pointer;
+}
+
+.clickable-row:hover {
+  background: #f8fafc;
+}
+
+.clickable-row:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.delete-button {
+  display: inline-grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #ff3b3b;
+  font-size: 19px;
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.delete-button:focus-visible {
+  outline: 2px solid #ef4444;
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .pagination-controls {
+    flex-wrap: wrap;
+  }
 }

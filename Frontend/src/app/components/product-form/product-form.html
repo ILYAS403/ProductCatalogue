@@ -1,68 +1,120 @@
-<section class="product-form">
+<main class="add-product-page">
+  <a class="back-link" routerLink="/products">&larr; Retour aux produits</a>
 
-  <h2>Add a new product</h2>
+  <header class="page-heading">
+    <h1>Ajouter un produit</h1>
+    <p>Complétez les informations ci-dessous pour ajouter un produit à votre catalogue.</p>
+  </header>
 
+  <section class="product-form">
+    <h2>Informations générales</h2>
 
-  <form (ngSubmit)="addProduct()">
+    <form (ngSubmit)="addProduct()">
+      <div class="form-group">
+        <label for="name">Nom du produit <span>*</span></label>
+        <input
+          id="name"
+          type="text"
+          name="name"
+          [(ngModel)]="product.name"
+          placeholder="Saisissez le nom du produit"
+          required
+        />
+      </div>
 
-    <div class="form-group">
-      <label for="name">Name</label>
+      <div class="form-group">
+        <label for="category">Catégorie <span>*</span></label>
+        <input
+          id="category"
+          type="text"
+          name="category"
+          [(ngModel)]="product.category"
+          placeholder="Saisissez une catégorie"
+          required
+        />
+      </div>
 
-      <input
-        id="name"
-        type="text"
-        name="name"
-        [(ngModel)]="product.name"
-        placeholder="Enter product name"
-      />
-    </div>
+      <div class="form-group">
+        <label for="price">Prix (&euro;) <span>*</span></label>
+        <input
+          id="price"
+          type="number"
+          name="price"
+          [(ngModel)]="product.price"
+          placeholder="0.00"
+          min="0.01"
+          step="0.01"
+          required
+        />
+      </div>
 
-    <div class="form-group">
-      <label for="category">Category</label>
+      <h2 class="additional-info-heading">Informations complémentaires</h2>
+      <div class="form-group">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          name="description"
+          [(ngModel)]="product.description"
+          placeholder="Décrivez le produit..."
+          rows="4"
+        ></textarea>
+      </div>
 
-      <input
-        id="category"
-        type="text"
-        name="category"
-        [(ngModel)]="product.category"
-        placeholder="Enter category"
-      />
-    </div>
+      <div class="form-group">
+        <label for="stock">Stock <span>*</span></label>
+        <input
+          id="stock"
+          type="number"
+          name="stock"
+          [(ngModel)]="product.stock"
+          min="0"
+          step="1"
+          required
+        />
+        <small>Le statut est calculé automatiquement selon le niveau du stock.</small>
+      </div>
 
-    <div class="form-group">
-      <label for="price">Price (€)</label>
+      <div class="form-group photo-upload-group">
+        <label for="photos">Photos du produit</label>
+        <input
+          id="photos"
+          type="file"
+          name="photos"
+          accept="image/jpeg,image/png,image/gif,image/webp"
+          multiple
+          (change)="onPhotosSelected($event)"
+        />
+        <small>Choisissez des images JPEG, PNG, GIF ou WebP (10 Mo maximum chacune).</small>
 
-      <input
-        id="price"
-        type="number"
-        name="price"
-        [(ngModel)]="product.price"
-        placeholder="Enter price"
-        min="0"
-        step="0.01"
-      />
-    </div>
+        @if (photoPreviews.length > 0) {
+          <div class="photo-previews" aria-label="Aperçu des photos sélectionnées">
+            @for (preview of photoPreviews; track preview; let index = $index) {
+              <figure class="photo-preview">
+                <img [src]="preview" [alt]="selectedPhotos[index]?.name || 'Photo du produit'" />
+                <figcaption>{{ selectedPhotos[index]?.name }}</figcaption>
+              </figure>
+            }
+          </div>
+        }
+      </div>
 
-    <button type="submit">
-      + Add Product
-    </button>
+      @if (errorMessage) {
+        <div class="error-message" role="alert">{{ errorMessage }}</div>
+      }
 
-  </form>
+      <div class="form-actions">
+        <a class="cancel-button" routerLink="/products">Annuler</a>
+        <button type="submit" [disabled]="isSaving">
+          <i class="fa-solid fa-plus" aria-hidden="true"></i>
+          {{ isSaving ? 'Enregistrement...' : 'Créer le produit' }}
+        </button>
+      </div>
+    </form>
 
-  @if (successMessage) {
-    <div class="success-message">
-      ✓ {{ successMessage }}
-    </div>
-  }
-
-  @if (errorMessage) {
-    <div class="error-message">
-      {{ errorMessage }}
-    </div>
-  }
-
-  @if (!isAuthenticated) {
-    <a routerLink="/login">Login in</a>
-  }
-
-</section>
+    @if (!isAuthenticated) {
+      <p class="login-hint">
+        Vous devez <a routerLink="/login">vous connecter</a> avant de créer un produit.
+      </p>
+    }
+  </section>
+</main>

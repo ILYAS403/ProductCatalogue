@@ -1,10 +1,9 @@
 import { Component } from '@angular/core';
 import { ProductList } from '../../components/product-list/product-list';
-import { ProductForm } from '../../components/product-form/product-form';
 
 @Component({
   selector: 'app-home',
-  imports: [ProductList, ProductForm],
+  imports: [ProductList],
   templateUrl: './home.html',
   styleUrl: './home.css'
 })

@@ -1,7 +1,6 @@
-import { Component ,ChangeDetectorRef  } from '@angular/core';
-import { RouterLink } from '@angular/router';
-
+import { ChangeDetectorRef, Component, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Router, RouterLink } from '@angular/router';
 import { ProductService } from '../../services/product-service';
 
 @Component({
@@ -10,46 +9,68 @@ import { ProductService } from '../../services/product-service';
   templateUrl: './product-form.html',
   styleUrl: './product-form.css'
 })
-export class ProductForm {
-
+export class ProductForm implements OnDestroy {
   product = {
     name: '',
     category: '',
-    price: 0
+    description: '',
+    price: 0,
+    stock: 0
   };
 
-  successMessage = '';
   errorMessage = '';
   isAuthenticated = !!localStorage.getItem('token');
-  constructor(private productService: ProductService, private cdr: ChangeDetectorRef) {}
+  selectedPhotos: File[] = [];
+  photoPreviews: string[] = [];
+  isSaving = false;
 
-  addProduct(): void {
+  constructor(
+    private productService: ProductService,
+    private changeDetectorRef: ChangeDetectorRef,
+    private router: Router
+  ) {}
 
-
-  if (!this.product.name || !this.product.category || this.product.price <= 0) {
-    this.errorMessage = 'Please fill in all fields correctly.';
-    this.successMessage = '';
-    return;
+  onPhotosSelected(event: Event): void {
+    const input = event.target as HTMLInputElement;
+    this.clearPhotoPreviews();
+    this.selectedPhotos = Array.from(input.files ?? []);
+    this.photoPreviews = this.selectedPhotos.map(photo => URL.createObjectURL(photo));
+    this.errorMessage = '';
   }
 
-  this.productService.addProduct(this.product).subscribe({
-      next: () => {
-  
-  this.successMessage = 'Product added successfully!';
-  this.cdr.detectChanges();
-  this.errorMessage = '';
-  this.product = {
-    name: '',
-    category: '',
-    price: 0
-  };
-},
-    error: (error) => {
-      console.error('ERROR:', error);
-      this.errorMessage = 'Unable to add the product please login first.';
-      this.successMessage = '';
-      this.cdr.detectChanges();
+  ngOnDestroy(): void {
+    this.clearPhotoPreviews();
+  }
+
+  private clearPhotoPreviews(): void {
+    this.photoPreviews.forEach(preview => URL.revokeObjectURL(preview));
+    this.photoPreviews = [];
+  }
+
+  addProduct(): void {
+    if (
+      !this.product.name.trim() ||
+      !this.product.category.trim() ||
+      this.product.price <= 0 ||
+      !Number.isInteger(this.product.stock) ||
+      this.product.stock < 0
+    ) {
+      this.errorMessage = 'Veuillez remplir correctement tous les champs.';
+      return;
     }
-  });
-}
+
+    this.isSaving = true;
+    this.productService.addProduct(this.product, this.selectedPhotos).subscribe({
+      next: () => {
+        this.isSaving = false;
+        this.router.navigate(['/products']);
+      },
+      error: (error) => {
+        console.error('Error adding product:', error);
+        this.errorMessage = 'Impossible d’ajouter le produit. Connectez-vous puis réessayez.';
+        this.isSaving = false;
+        this.changeDetectorRef.detectChanges();
+      }
+    });
+  }
 }

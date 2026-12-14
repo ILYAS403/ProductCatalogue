@@ -1,67 +1,212 @@
+.add-product-page {
+  min-height: calc(100vh - 70px);
+  padding: 32px clamp(20px, 5vw, 68px);
+  background: #f8fafc;
+}
+
+.back-link {
+  color: #475569;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.back-link:hover,
+.login-hint a:hover {
+  color: #1d4ed8;
+}
+
+.page-heading {
+  margin: 24px 0;
+}
+
+.page-heading h1 {
+  margin: 0 0 8px;
+  color: #111827;
+  font-size: clamp(28px, 4vw, 36px);
+}
+
+.page-heading p {
+  margin: 0;
+  color: #64748b;
+  font-size: 17px;
+}
+
 .product-form {
-  padding: 30px;
-  background: white;
+  max-width: 1000px;
+  padding: 28px;
   border: 1px solid #e2e8f0;
-  border-radius: 10px;
+  border-radius: 16px;
+  background: #fff;
 }
 
 .product-form h2 {
-  margin-bottom: 25px;
-  font-size: 24px;
+  margin: 0 0 24px;
+  color: #111827;
+  font-size: 23px;
+}
+
+.product-form .additional-info-heading {
+  margin-top: 30px;
+  padding-top: 26px;
+  border-top: 1px solid #e2e8f0;
 }
 
 .form-group {
-  margin-bottom: 20px;
+  margin-bottom: 22px;
 }
 
 .form-group label {
   display: block;
-  margin-bottom: 8px;
-  font-weight: 600;
-}
-
-.form-group input {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 13px;
-  border: 1px solid #d5dce5;
-  border-radius: 8px;
-  font-size: 15px;
-}
-
-.form-group input:focus {
-  outline: none;
-  border-color: #1976d2;
-}
-
-button {
-  width: 100%;
-  padding: 14px;
-  border: none;
-  border-radius: 8px;
-  background: #1976d2;
-  color: white;
+  margin-bottom: 9px;
+  color: #334155;
   font-size: 16px;
   font-weight: 600;
+}
+
+.form-group label span {
+  color: #dc2626;
+}
+
+.form-group input,
+.form-group textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 58px;
+  padding: 14px 18px;
+  border: 1px solid #d5dce5;
+  border-radius: 11px;
+  background: #fff;
+  color: #111827;
+  font: inherit;
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+  color: #94a3b8;
+}
+
+.photo-upload-group input[type='file'] {
+  padding: 11px;
+  background: #f8fafc;
+}
+
+.photo-upload-group small {
+  display: block;
+  margin-top: 8px;
+  color: #64748b;
+}
+
+.photo-previews {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.photo-preview {
+  min-width: 0;
+  margin: 0;
+}
+
+.photo-preview img {
+  display: block;
+  width: 100%;
+  height: 100px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.photo-preview figcaption {
+  overflow: hidden;
+  margin-top: 5px;
+  color: #64748b;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: 1px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 30px;
+  padding-top: 22px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.cancel-button,
+.form-actions button {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 0 20px;
+  border: 1px solid #d5dce5;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
   cursor: pointer;
 }
 
-button:hover {
-  background: #1565c0;
+.cancel-button {
+  background: #fff;
+  color: #475569;
 }
 
-.success-message {
-  margin-top: 20px;
-  padding: 15px;
-  border-radius: 8px;
-  background: #dcfce7;
-  color: #166534;
+.form-actions button {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+
+.form-actions button:hover {
+  border-color: #1d4ed8;
+  background: #1d4ed8;
+}
+
+.form-actions button:disabled {
+  cursor: wait;
+  opacity: 0.7;
 }
 
 .error-message {
-  margin-top: 20px;
-  padding: 15px;
+  padding: 13px 15px;
   border-radius: 8px;
   background: #fee2e2;
   color: #991b1b;
+}
+
+.login-hint {
+  margin: 20px 0 0;
+  color: #64748b;
+}
+
+.login-hint a {
+  color: #2563eb;
+  font-weight: 600;
+}
+
+@media (max-width: 520px) {
+  .product-form {
+    padding: 20px;
+  }
+
+  .form-actions {
+    flex-direction: column-reverse;
+  }
+
+  .cancel-button,
+  .form-actions button {
+    width: 100%;
+    box-sizing: border-box;
+  }
 }

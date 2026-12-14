@@ -1,0 +1,116 @@
+<section class="dashboard" aria-labelledby="dashboard-title">
+  <header class="dashboard-header">
+    <h2 id="dashboard-title">Indicateurs clés</h2>
+    <div class="period-selector" role="group" aria-label="Période du tableau de bord">
+      <button type="button" [class.selected]="selectedDays === 7" (click)="selectPeriod(7)">7 jours</button>
+      <button type="button" [class.selected]="selectedDays === 30" (click)="selectPeriod(30)">30 jours</button>
+    </div>
+  </header>
+
+  @if (isLoading) {
+    <p class="dashboard-message">Chargement des indicateurs...</p>
+  } @else if (errorMessage) {
+    <p class="dashboard-message dashboard-error" role="alert">{{ errorMessage }}</p>
+  } @else if (dashboardData) {
+    <div class="metric-grid">
+      <article class="metric-card">
+        <div class="metric-topline">
+          <i class="fa-solid fa-cube metric-icon blue" aria-hidden="true"></i>
+          <span class="metric-note growth">{{ growthLabel }}</span>
+        </div>
+        <strong class="metric-value">{{ dashboardData.productCount }}</strong>
+        <span class="metric-label">Produits</span>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-topline">
+          <i class="fa-solid fa-layer-group metric-icon blue" aria-hidden="true"></i>
+          <span class="metric-note">Total</span>
+        </div>
+        <strong class="metric-value">{{ dashboardData.categoryCount }}</strong>
+        <span class="metric-label">Catégories</span>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-topline">
+          <i class="fa-solid fa-triangle-exclamation metric-icon orange" aria-hidden="true"></i>
+          <span class="metric-pill attention">Attention</span>
+        </div>
+        <strong class="metric-value">{{ dashboardData.lowStockCount }}</strong>
+        <span class="metric-label">Stock faible</span>
+      </article>
+
+      <article class="metric-card">
+        <div class="metric-topline">
+          <i class="fa-solid fa-box-open metric-icon red" aria-hidden="true"></i>
+          <span class="metric-pill action-needed">À traiter</span>
+        </div>
+        <strong class="metric-value">{{ dashboardData.outOfStockCount }}</strong>
+        <span class="metric-label">Ruptures de stock</span>
+      </article>
+    </div>
+
+    <section class="dashboard-card stock-card" aria-labelledby="stock-state-title">
+      <h3 id="stock-state-title">État du stock</h3>
+      <p class="card-subtitle">Répartition des produits selon leur disponibilité</p>
+      <div class="stock-bar" role="img" [attr.aria-label]="stockTotal + ' produits répartis selon leur disponibilité'">
+        <span class="stock-segment available" [style.width.%]="stockWidth(dashboardData.inStockCount)"></span>
+        <span class="stock-segment low" [style.width.%]="stockWidth(dashboardData.lowStockCount)"></span>
+        <span class="stock-segment empty" [style.width.%]="stockWidth(dashboardData.outOfStockCount)"></span>
+      </div>
+      <div class="stock-labels">
+        <span class="available-label">En stock · {{ dashboardData.inStockCount }}</span>
+        <span class="low-label">Stock faible · {{ dashboardData.lowStockCount }}</span>
+        <span class="empty-label">Épuisé · {{ dashboardData.outOfStockCount }}</span>
+      </div>
+    </section>
+
+    <section class="dashboard-card movement-card" aria-labelledby="movement-title">
+      <div class="movement-heading">
+        <div>
+          <h3 id="movement-title">Mouvements de stock</h3>
+          <p class="card-subtitle">
+            @if (dashboardData.productCreationFallback) {
+              Entrées estimées · {{ selectedDays }} jours
+            } @else {
+              Entrées et sorties · {{ selectedDays }} jours
+            }
+          </p>
+        </div>
+      </div>
+
+      <div class="chart-scroll">
+        <div class="chart-layout" [class.chart-week]="selectedDays === 7" [class.chart-month]="selectedDays === 30">
+          <div class="chart-y-axis" aria-hidden="true">
+            @for (tick of movementTicks; track $index) {
+              <span>{{ tick }}</span>
+            }
+          </div>
+          <div class="chart-area" role="img" [attr.aria-label]="'Entrées et sorties de stock sur ' + selectedDays + ' jours'">
+            <div class="chart-grid-lines" aria-hidden="true">
+              @for (tick of movementTicks; track $index) {
+                <span></span>
+              }
+            </div>
+            <div class="chart-columns">
+              @for (movement of dashboardData.stockMovements; track movement.date) {
+                <div class="chart-day">
+                  <div class="bar-pair">
+                    <span class="movement-bar entry-bar" [style.height.%]="barHeight(movement.entries)" [title]="'Entrées : ' + movement.entries"></span>
+                    <span class="movement-bar exit-bar" [style.height.%]="barHeight(movement.exits)" [title]="'Sorties : ' + movement.exits"></span>
+                  </div>
+                  <span class="day-label">{{ dayLabel(movement) }}</span>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-legend">
+        <span><i class="legend-dot entry-dot"></i>Entrées</span>
+        <span><i class="legend-dot exit-dot"></i>Sorties</span>
+      </div>
+    </section>
+  }
+</section>

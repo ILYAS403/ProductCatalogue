@@ -1,0 +1,187 @@
+<main class="product-detail-page">
+  <a class="back-link" routerLink="/products">&larr; Retour aux produits</a>
+
+  @if (loading) {
+    <p class="detail-message">Chargement du produit...</p>
+  } @else if (errorMessage && !product) {
+    <p class="detail-message error-message" role="alert">{{ errorMessage }}</p>
+  } @else if (product) {
+    <header class="detail-heading">
+      <div class="product-title">
+        <p class="eyebrow">Produit n°{{ product.id }}</p>
+        @if (editingField === 'name') {
+          <div class="inline-editor">
+            <input type="text" name="nameEdit" [(ngModel)]="editValue" aria-label="Nom du produit" />
+            <button type="button" class="edit-save" (click)="saveEdit()" [disabled]="savingEdit" aria-label="Enregistrer le nom">
+              <i class="fa-solid fa-check" aria-hidden="true"></i>
+            </button>
+            <button type="button" class="edit-cancel" (click)="cancelEdit()" aria-label="Annuler la modification du nom">
+              <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+          </div>
+        } @else {
+          <div class="editable-heading">
+            <h1>{{ product.name }}</h1>
+            <button type="button" class="edit-icon" (click)="startEdit('name', product.name)" aria-label="Modifier le nom du produit">
+              <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+            </button>
+          </div>
+        }
+      </div>
+
+      @if (editingField === 'category') {
+        <div class="inline-editor category-editor">
+          <input type="text" name="categoryEdit" [(ngModel)]="editValue" aria-label="Catégorie du produit" />
+          <button type="button" class="edit-save" (click)="saveEdit()" [disabled]="savingEdit" aria-label="Enregistrer la catégorie">
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="edit-cancel" (click)="cancelEdit()" aria-label="Annuler la modification de la catégorie">
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
+      } @else {
+        <div class="editable-category">
+          <span class="category-badge">{{ product.category }}</span>
+          <button type="button" class="edit-icon" (click)="startEdit('category', product.category)" aria-label="Modifier la catégorie">
+            <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+          </button>
+        </div>
+      }
+    </header>
+
+    @if (errorMessage) {
+      <p class="detail-error" role="alert">{{ errorMessage }}</p>
+    }
+
+    <section class="detail-card">
+      <section class="photos-section">
+        <div class="photos-heading">
+          <h2>Photos du produit</h2>
+          @if (editingPhotos) {
+            <div class="photo-edit-actions">
+              <button type="button" class="photo-save-button" (click)="savePhotoChanges()" [disabled]="savingPhotos">
+                {{ savingPhotos ? 'Enregistrement...' : 'Enregistrer les photos' }}
+              </button>
+              <button type="button" class="photo-cancel-button" (click)="cancelPhotoEdit()" [disabled]="savingPhotos">Annuler</button>
+            </div>
+          } @else {
+            <button type="button" class="edit-icon" (click)="startPhotoEdit()" aria-label="Modifier les photos du produit">
+              <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+            </button>
+          }
+        </div>
+
+        @if (product.photoUrls?.length || newPhotoPreviews.length) {
+          <div class="photo-gallery">
+            @for (photo of product.photoUrls; track photo) {
+              <figure [class.photo-marked-for-removal]="editingPhotos && !photosToKeep.includes(photo)">
+                <img [src]="photoUrl(photo)" [alt]="product.name" />
+                @if (editingPhotos && photosToKeep.includes(photo)) {
+                  <button type="button" class="remove-photo-button" (click)="removeExistingPhoto(photo)" [attr.aria-label]="'Supprimer la photo ' + photo">
+                    <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                  </button>
+                }
+                @if (editingPhotos && !photosToKeep.includes(photo)) {
+                  <span class="removed-photo-label">Sera supprimée</span>
+                }
+              </figure>
+            }
+            @for (preview of newPhotoPreviews; track preview; let index = $index) {
+              <figure class="new-photo-preview">
+                <img [src]="preview" [alt]="newPhotos[index]?.name || 'Nouvelle photo du produit'" />
+                @if (editingPhotos) {
+                  <button type="button" class="remove-photo-button" (click)="removeNewPhoto(index)" [attr.aria-label]="'Supprimer la nouvelle photo ' + (index + 1)">
+                    <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                  </button>
+                }
+              </figure>
+            }
+          </div>
+        } @else {
+          <p class="no-photos-message">Aucune photo n’a encore été ajoutée.</p>
+        }
+
+        @if (editingPhotos) {
+          <label class="add-photos-label">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            Ajouter des photos
+            <input
+              type="file"
+              accept="image/jpeg,image/png,image/gif,image/webp"
+              multiple
+              (change)="onNewPhotosSelected($event)"
+            />
+          </label>
+          <p class="photo-help-text">JPEG, PNG, GIF ou WebP, 10 Mo maximum par image.</p>
+        }
+      </section>
+
+      <div class="product-facts">
+        <div>
+          <span class="fact-label">Prix</span>
+          @if (editingField === 'price') {
+            <div class="inline-editor">
+              <input type="number" name="priceEdit" min="0.01" step="0.01" [(ngModel)]="editValue" aria-label="Prix du produit" />
+              <button type="button" class="edit-save" (click)="saveEdit()" [disabled]="savingEdit" aria-label="Enregistrer le prix">
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="edit-cancel" (click)="cancelEdit()" aria-label="Annuler la modification du prix">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+          } @else {
+            <div class="editable-value">
+              <strong>{{ product.price }} &euro;</strong>
+              <button type="button" class="edit-icon" (click)="startEdit('price', product.price)" aria-label="Modifier le prix">
+                <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+              </button>
+            </div>
+          }
+        </div>
+
+        <div>
+          <span class="fact-label">Créé le</span>
+          @if (editingField === 'createdAt') {
+            <div class="inline-editor">
+              <input type="datetime-local" name="createdAtEdit" [(ngModel)]="editValue" aria-label="Date de création" />
+              <button type="button" class="edit-save" (click)="saveEdit()" [disabled]="savingEdit" aria-label="Enregistrer la date de création">
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+              </button>
+              <button type="button" class="edit-cancel" (click)="cancelEdit()" aria-label="Annuler la modification de la date de création">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+              </button>
+            </div>
+          } @else {
+            <div class="editable-value">
+              <strong>{{ product.createdAt }}</strong>
+              <button type="button" class="edit-icon" (click)="startEdit('createdAt', product.createdAt)" aria-label="Modifier la date de création">
+                <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="description-block">
+        <div class="description-heading">
+          <h2>Description</h2>
+          @if (editingField !== 'description') {
+            <button type="button" class="edit-icon" (click)="startEdit('description', product.description)" aria-label="Modifier la description">
+              <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+            </button>
+          }
+        </div>
+
+        @if (editingField === 'description') {
+          <textarea name="descriptionEdit" rows="5" [(ngModel)]="editValue" aria-label="Description du produit"></textarea>
+          <div class="inline-editor-actions">
+            <button type="button" class="edit-save" (click)="saveEdit()" [disabled]="savingEdit">Enregistrer</button>
+            <button type="button" class="edit-cancel" (click)="cancelEdit()">Annuler</button>
+          </div>
+        } @else {
+          <p>{{ product.description || 'Aucune description renseignée.' }}</p>
+        }
+      </div>
+    </section>
+  }
+</main>

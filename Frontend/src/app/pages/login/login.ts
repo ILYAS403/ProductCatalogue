@@ -37,13 +37,13 @@ login(): void {
 
       localStorage.setItem('token', token);
 
-      this.router.navigate(['/'])
+      this.router.navigate(['/products'])
     },
 
     error: (error) => {
       console.error('Erreur de connexion :', error);
 
-      this.errorMessage = 'Username ou mot de passe incorrect.';
+      this.errorMessage = 'Nom d’utilisateur ou mot de passe incorrect.';
     }
   });
 

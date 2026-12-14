@@ -1,11 +1,23 @@
-.main-content {
-  padding: 30px;
-  background: #f8fafc;
-  min-height: calc(100vh - 70px);
+:host {
+  display: block;
+  min-height: 100vh;
 }
 
-.catalog-container {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 25px;
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  background: #f8fafc;
+}
+
+.app-content {
+  display: flex;
+  min-width: 0;
+  min-height: 100vh;
+  flex: 1;
+  flex-direction: column;
+}
+
+main {
+  min-width: 0;
+  flex: 1;
 }

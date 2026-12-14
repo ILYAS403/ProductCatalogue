@@ -1,1 +1,124 @@
 /* You can add global styles to this file, and also import other style files */
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+
+.photos-section {
+  margin-bottom: 24px;
+}
+
+.photos-heading,
+.photo-edit-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.photos-heading {
+  margin-bottom: 16px;
+}
+
+.photos-heading h2 {
+  margin: 0;
+  color: #111827;
+  font-size: 20px;
+}
+
+.photo-gallery figure {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+}
+
+.photo-marked-for-removal img {
+  opacity: 0.35;
+}
+
+.remove-photo-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+  color: #dc2626;
+  box-shadow: 0 1px 5px #0f172a30;
+  cursor: pointer;
+}
+
+.remove-photo-button:hover {
+  background: #fee2e2;
+}
+
+.removed-photo-label {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  left: 8px;
+  padding: 5px;
+  border-radius: 5px;
+  background: #111827d9;
+  color: #fff;
+  font-size: 12px;
+  text-align: center;
+}
+
+.photo-save-button,
+.photo-cancel-button {
+  padding: 9px 13px;
+  border: 1px solid #d5dce5;
+  border-radius: 8px;
+  background: #fff;
+  color: #334155;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.photo-save-button {
+  border-color: #2563eb;
+  background: #2563eb;
+  color: #fff;
+}
+
+.photo-save-button:hover {
+  background: #1d4ed8;
+}
+
+.photo-save-button:disabled,
+.photo-cancel-button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.add-photos-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 10px 14px;
+  border: 1px dashed #94a3b8;
+  border-radius: 8px;
+  color: #2563eb;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-photos-label:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+
+.add-photos-label input {
+  display: none;
+}
+
+.photo-help-text,
+.no-photos-message {
+  margin: 10px 0 0;
+  color: #64748b;
+  font-size: 14px;
+}

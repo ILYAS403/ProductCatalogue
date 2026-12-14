@@ -12,6 +12,7 @@ Frontend/yarn-error.log
 # Java / Spring Boot / Maven
 # =========================
 Backend/target/
+Backend/uploads/
 Backend/.mvn/wrapper/maven-wrapper.jar
 
 # =========================

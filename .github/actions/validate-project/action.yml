@@ -1,0 +1,18 @@
+name: Validate ProductCatalog project
+description: Vérifie que les fichiers essentiels de ProductCatalog sont présents
+
+runs:
+  using: composite
+  steps:
+    - name: Vérifier les fichiers essentiels
+      shell: bash
+      run: |
+        set -e
+
+        test -f Backend/pom.xml
+        test -f Backend/Dockerfile
+        test -f Frontend/package.json
+        test -f Frontend/Dockerfile
+        test -f docker-compose.yml
+
+        echo "ProductCatalog structure validated successfully."
